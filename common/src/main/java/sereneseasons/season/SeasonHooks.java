@@ -36,7 +36,7 @@ public class SeasonHooks
             if (levelReader.isInsideBuildHeight(pos.getY()) && levelReader.getBrightness(LightLayer.BLOCK, pos) < 10)
             {
                 BlockState blockstate = levelReader.getBlockState(pos);
-                if (blockstate.isAir() && Blocks.SNOW.defaultBlockState().canSurvive(levelReader, pos))
+                if ((blockstate.isAir() || blockstate.is(Blocks.SNOW)) && Blocks.SNOW.defaultBlockState().canSurvive(levelReader, pos))
                 {
                     return true;
                 }

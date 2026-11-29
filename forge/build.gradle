@@ -31,11 +31,11 @@ fgtools.configure('slimelauncher') {
     javaLauncher = javaToolchains.launcherFor(java.toolchain)
 }
 
-def forgePath = project.path
+def path = project.path
 rootProject.idea.project.settings.runConfigurations {
     ['Client', 'Server'].each { side ->
-        "Forge ${side} (${forgePath})"(org.jetbrains.gradle.ext.Gradle) {
-            taskNames = ["${forgePath}:run${side}"]
+        "Forge ${side} (${path})"(org.jetbrains.gradle.ext.Gradle) {
+            taskNames = ["${path}:run${side}"]
             projectPath = rootProject.projectDir.absolutePath
         }
     }
