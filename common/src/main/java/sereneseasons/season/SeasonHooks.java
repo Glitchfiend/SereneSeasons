@@ -27,7 +27,7 @@ public class SeasonHooks
 
     public static boolean shouldSnowHook(Biome biome, LevelReader levelReader, BlockPos pos, int seaLevel)
     {
-        if ((ModConfig.seasons.generateSnowAndIce && warmEnoughToRainSeasonal(levelReader, pos, seaLevel)) || (!ModConfig.seasons.generateSnowAndIce && biome.warmEnoughToRain(pos, seaLevel)))
+        if ((ModConfig.seasons.generateSnow && warmEnoughToRainSeasonal(levelReader, pos, seaLevel)) || (!ModConfig.seasons.generateSnow && biome.warmEnoughToRain(pos, seaLevel)))
         {
             return false;
         }
@@ -48,7 +48,7 @@ public class SeasonHooks
 
     public static boolean shouldFreezeWarmEnoughToRainHook(Biome biome, BlockPos pos, int seaLevel, LevelReader levelReader)
     {
-        return (ModConfig.seasons.generateSnowAndIce && warmEnoughToRainSeasonal(levelReader, pos, seaLevel)) || (!ModConfig.seasons.generateSnowAndIce && biome.warmEnoughToRain(pos, seaLevel));
+        return (ModConfig.seasons.generateIce && warmEnoughToRainSeasonal(levelReader, pos, seaLevel)) || (!ModConfig.seasons.generateIce && biome.warmEnoughToRain(pos, seaLevel));
     }
 
     public static boolean isRainingAtHook(Level level, BlockPos position)
@@ -83,7 +83,7 @@ public class SeasonHooks
         }
         else
         {
-            boolean shouldSnow = (ModConfig.seasons.generateSnowAndIce && coldEnoughToSnowSeasonal(level, pos, seaLevel)) || (!ModConfig.seasons.generateSnowAndIce && biome.coldEnoughToSnow(pos, seaLevel));
+            boolean shouldSnow = (ModConfig.seasons.generateSnow && coldEnoughToSnowSeasonal(level, pos, seaLevel)) || (!ModConfig.seasons.generateSnow && biome.coldEnoughToSnow(pos, seaLevel));
             return shouldSnow ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN;
         }
     }

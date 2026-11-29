@@ -76,7 +76,7 @@ public class RandomUpdateHandler
 			Holder<Biome> biome = world.getBiome(topAirPos);
 			Holder<Biome> groundBiome = world.getBiome(topGroundPos);
 
-			if (!biome.is(ModTags.Biomes.BLACKLISTED_BIOMES) && SeasonHooks.getBiomeTemperature(world, biome, topGroundPos, world.getSeaLevel()) >= 0.15F)
+			if (ModConfig.seasons.generateSnow && !biome.is(ModTags.Biomes.BLACKLISTED_BIOMES) && SeasonHooks.getBiomeTemperature(world, biome, topGroundPos, world.getSeaLevel()) >= 0.15F)
 			{
 				if (aboveGroundState.getBlock() == Blocks.SNOW)
 				{
@@ -84,7 +84,7 @@ public class RandomUpdateHandler
 				}
 			}
 
-			if (!groundBiome.is(ModTags.Biomes.BLACKLISTED_BIOMES) && SeasonHooks.getBiomeTemperature(world, groundBiome, topGroundPos, world.getSeaLevel()) >= 0.15F)
+			if (ModConfig.seasons.generateIce && !groundBiome.is(ModTags.Biomes.BLACKLISTED_BIOMES) && SeasonHooks.getBiomeTemperature(world, groundBiome, topGroundPos, world.getSeaLevel()) >= 0.15F)
 			{
 				if (groundState.getBlock() == Blocks.ICE)
 				{
@@ -113,7 +113,7 @@ public class RandomUpdateHandler
 
 		if(rolls > 0 && meltRand > 0.0F)
 		{
-			if (ModConfig.seasons.generateSnowAndIce && ModConfig.seasons.isDimensionWhitelisted(level.dimension()))
+			if ((ModConfig.seasons.generateSnow || ModConfig.seasons.generateIce) && ModConfig.seasons.isDimensionWhitelisted(level.dimension()))
 			{
 				ChunkMap chunkMap = level.getChunkSource().chunkMap;
 				chunkMap.forEachBlockTickingChunk(chunk -> {

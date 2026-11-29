@@ -69,7 +69,8 @@ public class SeasonsConfig extends glitchcore.config.Config
     };
 
     // Weather settings
-    public boolean generateSnowAndIce;
+    public boolean generateSnow;
+    public boolean generateIce;
     public boolean changeWeatherFrequency;
 
     // Time settings
@@ -101,7 +102,8 @@ public class SeasonsConfig extends glitchcore.config.Config
     @Override
     public void load()
     {
-        generateSnowAndIce = add("weather_settings.generate_snow_ice", true, "Generate snow and ice during the Winter season");
+        generateSnow = add("weather_settings.generate_snow", true, "Generate snow during the Winter season");
+        generateIce = add("weather_settings.generate_ice", true, "Generate ice during the Winter season");
         changeWeatherFrequency = add("weather_settings.change_weather_frequency", true, "Change the frequency of rain/snow/storms based on the season");
 
         dayDuration = addNumber("time_settings.day_duration", 24000, 20, Integer.MAX_VALUE, "The duration of a Minecraft day in ticks.\nThis only adjusts the internal length of a day used by the season cycle.\nIt is intended to be used in conjunction with another mod which adjusts the actual length of a Minecraft day.");
