@@ -34,6 +34,6 @@ public class CommandGetSeason
         int subSeasonDuration = ModConfig.seasons.subSeasonDuration;
         cs.sendSuccess(() -> Component.translatable("commands.sereneseasons.getseason.success", Component.translatable("desc.sereneseasons."+ time.getSubSeason().toString().toLowerCase(Locale.ROOT)), (time.getDay() % subSeasonDuration) + 1, subSeasonDuration, time.getSeasonCycleTicks() % time.getDayDuration(), time.getDayDuration()), true);
 
-        return 1;
+        return time.getSubSeason().ordinal() + 1;
     }
 }
