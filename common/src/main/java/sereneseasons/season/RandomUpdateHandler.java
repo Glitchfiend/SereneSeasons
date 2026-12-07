@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.saveddata.WeatherData;
 import net.minecraft.world.level.storage.ServerLevelData;
 import sereneseasons.api.season.Season;
@@ -82,6 +83,11 @@ public class RandomUpdateHandler
 				{
 					world.setBlockAndUpdate(topAirPos, Blocks.AIR.defaultBlockState());
 				}
+			}
+
+			while (groundState.getFluidState().getType() == Fluids.FLOWING_WATER) {
+				topGroundPos = topGroundPos.below();
+				groundState = world.getBlockState(topGroundPos);
 			}
 
 			if (ModConfig.seasons.generateIce && !groundBiome.is(ModTags.Biomes.BLACKLISTED_BIOMES) && SeasonHooks.getBiomeTemperature(world, groundBiome, topGroundPos, world.getSeaLevel()) >= 0.15F)
