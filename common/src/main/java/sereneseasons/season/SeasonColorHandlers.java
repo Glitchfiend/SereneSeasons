@@ -63,8 +63,8 @@ public class SeasonColorHandlers
             ISeasonColorProvider colorProvider = biomeHolder.is(ModTags.Biomes.TROPICAL_BIOMES) ? calendar.getTropicalSeason() : calendar.getSubSeason();
 
             int seasonalColor = switch (type) {
-                case GRASS -> SeasonColorUtil.applySeasonalGrassColouring(colorProvider, biomeHolder, originalColor);
-                case FOLIAGE -> SeasonColorUtil.applySeasonalFoliageColouring(colorProvider, biomeHolder, originalColor);
+                case GRASS -> SeasonColorUtil.applySeasonalGrassColouring(level.dimension(), colorProvider, biomeHolder, originalColor);
+                case FOLIAGE -> SeasonColorUtil.applySeasonalFoliageColouring(level.dimension(), colorProvider, biomeHolder, originalColor);
             };
 
             int currentColor = seasonalColor;

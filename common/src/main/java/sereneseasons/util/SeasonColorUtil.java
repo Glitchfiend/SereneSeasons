@@ -5,7 +5,6 @@
 package sereneseasons.util;
 
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -83,9 +82,8 @@ public class SeasonColorUtil
         return newColor.toInt();
     }
     
-    public static int applySeasonalGrassColouring(ISeasonColorProvider colorProvider, Holder<Biome> biome, int originalColour)
+    public static int applySeasonalGrassColouring(ResourceKey<Level> dimension, ISeasonColorProvider colorProvider, Holder<Biome> biome, int originalColour)
     {
-        ResourceKey<Level> dimension = Minecraft.getInstance().level.dimension();
         if (biome.is(ModTags.Biomes.BLACKLISTED_BIOMES) || !ModConfig.seasons.isDimensionWhitelisted(dimension)) {
             return originalColour;
         }
@@ -107,9 +105,8 @@ public class SeasonColorUtil
         return saturationMultiplier != -1 ? saturateColour(fixedColour, saturationMultiplier) : fixedColour;
     }
     
-    public static int applySeasonalFoliageColouring(ISeasonColorProvider colorProvider, Holder<Biome> biome, int originalColour)
+    public static int applySeasonalFoliageColouring(ResourceKey<Level> dimension, ISeasonColorProvider colorProvider, Holder<Biome> biome, int originalColour)
     {
-        ResourceKey<Level> dimension = Minecraft.getInstance().level.dimension();
         if (biome.is(ModTags.Biomes.BLACKLISTED_BIOMES) || !ModConfig.seasons.isDimensionWhitelisted(dimension))
             return originalColour;
 
