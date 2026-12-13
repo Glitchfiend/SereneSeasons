@@ -9,11 +9,10 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ExtraCodecs;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -23,13 +22,9 @@ import sereneseasons.client.item.SeasonTimeProperty;
 @Mixin(RangeSelectItemModelProperties.class)
 public class MixinRangeSelectItemModelProperties
 {
-    @Shadow(remap = false)
-    @Final
-    private static ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends RangeSelectItemModelProperty>> ID_MAPPER;
-
     @Inject(method = "bootstrap", at=@At("TAIL"), remap = false)
-    private static void onBootstrap(CallbackInfo ci)
+    private static void onBootstrap(WritableRegistry<MapCodec<? extends RangeSelectItemModelProperty>> registry, CallbackInfo ci)
     {
-        ID_MAPPER.put(Identifier.withDefaultNamespace("season_time"), SeasonTimeProperty.TYPE);
+        Registry.register(registry, Identifier.withDefaultNamespace("season_time"), SeasonTimeProperty.TYPE);
     }
 }

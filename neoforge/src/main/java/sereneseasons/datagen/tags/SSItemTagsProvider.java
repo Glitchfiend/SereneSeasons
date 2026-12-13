@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
-import sereneseasons.core.SereneSeasons;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -21,7 +20,7 @@ public class SSItemTagsProvider extends ItemTagsProvider
 {
     public SSItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, SereneSeasons.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

@@ -4,9 +4,9 @@
  ******************************************************************************/
 package sereneseasons.init;
 
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.serialization.Codec;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -26,13 +26,13 @@ public class ModGameRules
     }
 
     public static GameRule<Boolean> registerBoolean(BiConsumer<Identifier, GameRule<?>> func, String $$0, GameRuleCategory $$1, boolean $$2) {
-        return register(func, $$0, $$1, GameRuleType.BOOL, BoolArgumentType.bool(), Codec.BOOL, $$2, FeatureFlagSet.of(), GameRuleTypeVisitor::visitBoolean, ($$0x) -> $$0x ? 1 : 0);
+        return register(func, $$0, $$1, GameRuleType.BOOL, BooleanArgument.INSTANCE, Codec.BOOL, $$2, FeatureFlagSet.of(), GameRuleTypeVisitor::visitBoolean, ($$0x) -> $$0x ? 1 : 0);
     }
 
     public static <T> GameRule<T> register(BiConsumer<Identifier, GameRule<?>> func, String p_461189_,
             GameRuleCategory p_460642_,
             GameRuleType p_460651_,
-            ArgumentType<T> p_461259_,
+            SerializableArgument.ContextFree<T> p_461259_,
             Codec<T> p_461238_,
             T p_460991_,
             FeatureFlagSet p_460959_,

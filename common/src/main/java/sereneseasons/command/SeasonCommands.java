@@ -2,11 +2,10 @@ package sereneseasons.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import glitchcore.event.server.RegisterCommandsEvent;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.resources.Identifier;
 import sereneseasons.core.SereneSeasons;
 
@@ -18,21 +17,20 @@ public class SeasonCommands
     {
         event.getDispatcher().register(
                 LiteralArgumentBuilder.<CommandSourceStack>literal("season")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(CommandSetSeason.register())
                         .then(CommandGetSeason.register())
         );
     }
 
-    public static void registerArguments(BiConsumer<Identifier, ArgumentTypeInfo<?, ?>> func)
+    public static void registerArguments(BiConsumer<Identifier, SerializableArgument.Type<?>> func)
     {
-        register(func, "season", SeasonArgument.class, SingletonArgumentInfo.contextFree(SeasonArgument::season));
+        register(func, "season", SeasonArgument.TYPE);
     }
 
-    private static ArgumentTypeInfo<?, ?> register(BiConsumer<Identifier, ArgumentTypeInfo<?, ?>> func, String name, Class<?> clazz, ArgumentTypeInfo<?, ?> typeInfo)
+    private static SerializableArgument.Type<?> register(BiConsumer<Identifier, SerializableArgument.Type<?>> func, String name, SerializableArgument.Type<?> type)
     {
-        func.accept(Identifier.fromNamespaceAndPath(SereneSeasons.MOD_ID, name), typeInfo);
-        ArgumentTypeInfos.BY_CLASS.put(clazz, typeInfo);
-        return typeInfo;
+        func.accept(Identifier.fromNamespaceAndPath(SereneSeasons.MOD_ID, name), type);
+        return type;
     }
 }

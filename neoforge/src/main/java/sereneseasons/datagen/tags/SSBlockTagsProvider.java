@@ -17,7 +17,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import sereneseasons.core.SereneSeasons;
 import sereneseasons.init.ModTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -26,7 +25,7 @@ public class SSBlockTagsProvider extends BlockTagsProvider
 {
     public SSBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, SereneSeasons.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
