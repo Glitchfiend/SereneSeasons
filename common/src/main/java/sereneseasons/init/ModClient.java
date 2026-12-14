@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.Level;
@@ -167,10 +166,9 @@ public class ModClient
             @Override
             public int colorInWorld(BlockState state, BlockAndTintGetter blockAndTintGetter, BlockPos pos) {
                 int birchColor = FoliageColor.FOLIAGE_BIRCH;
-                Level level = Minecraft.getInstance().player.level();
-                ResourceKey<Level> dimension = level.dimension();
+                Level level = Minecraft.getInstance().level;
 
-                if (level != null && pos != null && ModConfig.seasons.changeBirchColor && ModConfig.seasons.isDimensionWhitelisted(dimension))
+                if (level != null && pos != null && ModConfig.seasons.changeBirchColor && ModConfig.seasons.isDimensionWhitelisted(level.dimension()))
                 {
                     Holder<Biome> biome = level.getBiome(pos);
 
