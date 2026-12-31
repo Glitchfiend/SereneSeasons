@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -45,10 +44,6 @@ public class SeasonHandler implements SeasonHelper.ISeasonDataProvider
         long lastDayTime = lastDayTimes.getOrDefault(level, dayTime);
         lastDayTimes.put(level, dayTime);
 
-        // Only tick seasons if the game rule is enabled
-        if (!level.getGameRules().get(SSGameRules.RULE_DOSEASONCYCLE))
-            return;
-
         if (!ModConfig.seasons.progressSeasonWhileOffline)
         {
             MinecraftServer server = level.getServer();
@@ -56,26 +51,38 @@ public class SeasonHandler implements SeasonHelper.ISeasonDataProvider
                 return;
         }
 
-        long difference = dayTime - lastDayTime;
-        if (difference == 0)
-            return;
+        boolean timeSkipped = false;
 
-        if (difference < 0)
+        // Only tick seasons if the game rule is enabled
+        if (level.getGameRules().get(SSGameRules.RULE_DOSEASONCYCLE))
         {
-            difference += 24000L;
+            long difference = dayTime - lastDayTime;
+            if (difference != 0)
+            {
+                if (difference != 1)
+                {
+                    timeSkipped = true;
+                }
+
+                if (difference < 0)
+                {
+                    difference += 24000L;
+                }
+
+                SeasonSavedData savedData = getSeasonSavedData(level);
+                prevServerSeasonCycleTicks.putIfAbsent(level.dimension(), savedData.seasonCycleTicks);
+                savedData.seasonCycleTicks = (int)Math.floorMod(savedData.seasonCycleTicks + difference, (long)SeasonTime.ZERO.getCycleDuration());
+                savedData.setDirty();
+            }
         }
 
-        SeasonSavedData savedData = getSeasonSavedData(level);
-        savedData.seasonCycleTicks = Mth.positiveModulo(savedData.seasonCycleTicks + (int)difference, SeasonTime.ZERO.getCycleDuration());
-
-        int ticks = updateTicks.getOrDefault(level, 0);
-        if (ticks >= 20)
+        int ticks = updateTicks.getOrDefault(level, 0) + 1;
+        if (timeSkipped || ticks >= 20)
         {
             sendSeasonUpdate(level);
-            ticks %= 20;
+            ticks = 0;
         }
-        updateTicks.put(level, ticks + 1);
-        savedData.setDirty();
+        updateTicks.put(level, ticks);
     }
 
     public static void onJoinLevel(PlayerEvent.JoinLevel event)

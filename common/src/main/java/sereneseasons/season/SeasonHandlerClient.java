@@ -7,6 +7,7 @@ package sereneseasons.season;
 import glitchcore.event.TickEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import sereneseasons.api.season.Season;
@@ -25,19 +26,31 @@ public class SeasonHandlerClient
 
         //Only do this when in the world
         if (player == null) return;
-        ResourceKey<Level> dimension = player.level().dimension();
+        Level level = player.level();
+        ResourceKey<Level> dimension = level.dimension();
 
         if (event.getPhase() == TickEvent.Phase.END && ModConfig.seasons.isDimensionWhitelisted(dimension))
         {
             //Keep ticking as we're synchronized with the server only every second
-            clientSeasonCycleTicks.compute(dimension, (k, v) -> v == null ? 0 : (v + 1) % SeasonTime.ZERO.getCycleDuration());
+            if (!isOverworldClockPaused(level))
+            {
+                clientSeasonCycleTicks.compute(dimension, (k, v) -> v == null ? 0 : (v + 1) % SeasonTime.ZERO.getCycleDuration());
+            }
 
-            SeasonTime calendar = new SeasonTime(clientSeasonCycleTicks.get(dimension));
+            SeasonTime calendar = new SeasonTime(clientSeasonCycleTicks.getOrDefault(dimension, 0));
             if (calendar.getSubSeason() != lastSeason)
             {
                 Minecraft.getInstance().levelExtractor.allChanged();
                 lastSeason = calendar.getSubSeason();
             }
         }
+    }
+
+    private static boolean isOverworldClockPaused(Level level)
+    {
+        return level.registryAccess()
+                .get(WorldClocks.OVERWORLD)
+                .map(clock -> level.clockManager().getInstance(clock).isPaused())
+                .orElse(false);
     }
 }
